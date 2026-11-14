@@ -14,7 +14,7 @@
 	// Seed costs more than drinking it gives back, so it cannot feed its maker.
 	nutrition_per_unit = 2
 	// 20/30/40 units by size, so one load is a few units, not a bellyful.
-	storage_per_size = 10
+	storage_per_size = 30
 	startsfilled = TRUE
 	allows_oviposition_pregnancy = FALSE
 	blocker = ITEM_SLOT_PANTS
