@@ -1,13 +1,13 @@
 // Heat and rut: a timed cycle from the quirk or species, or nightfall for werewolves.
 
 /// Time from gaining the cycle to the first heat, picked at random between these.
-#define HEAT_FIRST_DELAY_MIN (40 MINUTES)
-#define HEAT_FIRST_DELAY_MAX (80 MINUTES)
+#define HEAT_FIRST_DELAY_MIN (5 MINUTES)
+#define HEAT_FIRST_DELAY_MAX (10MINUTES)
 /// Time from one heat starting to the next one, picked at random between these.
 #define HEAT_INTERVAL_MIN (120 MINUTES)
 #define HEAT_INTERVAL_MAX (180 MINUTES)
 /// How long one heat lasts.
-#define HEAT_DURATION (30 MINUTES)
+#define HEAT_DURATION (120 MINUTES)
 /// A climax stops the heat pulling arousal up for this long.
 #define HEAT_SATED_DURATION (10 MINUTES)
 /// How often heat leaves a musk mark that a keen nose can follow.
@@ -22,7 +22,7 @@
 #define PHEROMONE_LINGER (3 MINUTES)
 #define PHEROMONE_TRAIL_CAP 18
 /// One whiff keeps its effect this long.
-#define PHEROMONE_HAZE_DURATION (1 MINUTES)
+#define PHEROMONE_HAZE_DURATION (3 MINUTES)
 /// The same person notices a scent again only after this long.
 #define PHEROMONE_MESSAGE_COOLDOWN (5 MINUTES)
 
