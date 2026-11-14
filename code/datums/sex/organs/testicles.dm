@@ -10,7 +10,7 @@
 	var/virility = TRUE
 	reagent_to_make = /datum/reagent/consumable/cum
 	// About three minutes from empty to full at the default size.
-	production_rate = 0.15
+	production_rate = 0.3
 	// Seed costs more than drinking it gives back, so it cannot feed its maker.
 	nutrition_per_unit = 2
 	// 20/30/40 units by size, so one load is a few units, not a bellyful.
