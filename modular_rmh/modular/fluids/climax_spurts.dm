@@ -505,7 +505,7 @@
 		return 0
 	var/mob/living/climaxer = get_climaxer()
 	var/turf/climaxer_turf = get_turf(climaxer)
-	if(QDELETED(container) || !container.reagents || get_dist(get_turf(container), climaxer_turf) > 1)
+	if(QDELETED(container) || !container.reagents || get_dist(get_turf(get_container_holder()), climaxer_turf) > 1)
 		arousal.route_climax_reagents(load, amount, climaxer, partner, get_live_action(), ORGASM_LOCATION_SELF, climaxer_turf, null, action_initiator, action_target, action_performer, TRUE, is_follow_up)
 		return 0
 	amount = min(amount, container.reagents.maximum_volume - container.reagents.total_volume)
@@ -533,7 +533,7 @@
 	var/mob/living/aimed_mob = isliving(landing) ? landing : null
 	var/zone = aimed_mob ? aim.resolve_zone(aimed_mob, drift_steps) : null
 	var/obj/item/clothing/shoes/heels/heels = aim.get_worn_heels(aimed_mob, zone)
-	var/into_mouth = zone == PENIS_AIM_MOUTH && aimed_mob.mouth_is_free(cloth_blocks = TRUE)
+	var/into_mouth = zone == PENIS_AIM_MOUTH && aimed_mob.mouth_is_free(cloth_blocks = TRUE, open_gags_pass = TRUE)
 	if(zone == PENIS_AIM_MOUTH && !into_mouth)
 		zone = FLUID_COAT_FACE
 	var/whose = aimed_mob ? get_aim_whose(aimed_mob, is_follow_up ? climaxer : aimer) : null

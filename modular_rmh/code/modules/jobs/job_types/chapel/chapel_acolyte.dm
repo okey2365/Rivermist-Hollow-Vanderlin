@@ -68,6 +68,8 @@
 
 	give_bank_account = 40
 
+	grants_holy_urine = TRUE
+
 	job_subclasses = list(
 		/datum/job/advclass/acolyte/base,
 		/datum/job/advclass/acolyte/selune,
@@ -85,7 +87,7 @@
 
 /datum/job/heart_priest/after_spawn(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()
-	spawned.verbs |= /mob/living/carbon/human/proc/churchannouncement
+	add_verb(spawned, /mob/living/carbon/human/proc/churchannouncement)
 
 	var/holder = spawned.patron?.devotion_holder
 	if(holder)
@@ -291,9 +293,7 @@
 
 	traits = list(
 		TRAIT_HOLY,
-		TRAIT_ALLURE,
 		TRAIT_GOODLOVER,
-		TRAIT_BEAUTIFUL,
 		TRAIT_EMPATH
 	)
 
@@ -372,9 +372,7 @@
 	traits = list(
 		TRAIT_HOLY,
 		TRAIT_EMPATH,
-		TRAIT_ALLURE,
 		TRAIT_GOODLOVER,
-		TRAIT_BEAUTIFUL,
 	)
 
 /datum/outfit/acolyte/nun
@@ -452,9 +450,7 @@
 	traits = list(
 		TRAIT_HOLY,
 		TRAIT_EMPATH,
-		TRAIT_ALLURE,
 		TRAIT_GOODLOVER,
-		TRAIT_BEAUTIFUL,
 	)
 
 /datum/outfit/acolyte/nun_regal
@@ -624,9 +620,7 @@
 
 	traits = list(
 		TRAIT_HOLY,
-		TRAIT_ALLURE,
 		TRAIT_GOODLOVER,
-		TRAIT_BEAUTIFUL,
 		TRAIT_EMPATH
 	)
 

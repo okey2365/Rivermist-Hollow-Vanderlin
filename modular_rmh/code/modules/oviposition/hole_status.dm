@@ -80,6 +80,9 @@
 			return toy ? owner.try_push_toy_deeper(toy) : FALSE
 		if("push_out")
 			return owner.try_push_out_random_toy(owner.get_toy_hole(params["hole"]))
+		if("relieve_bladder")
+			INVOKE_ASYNC(owner, TYPE_PROC_REF(/mob/living/carbon/human, try_relieve_bladder))
+			return TRUE
 
 	return FALSE
 
@@ -123,6 +126,7 @@
 	if(istype(breasts))
 		UNTYPED_LIST_ADD(data["holes"], build_hole(breasts, "breasts"))
 	data["womb"] = build_womb()
+	data["bladder"] = build_bladder()
 	data["stomach"] = build_stomach()
 	data["ovipositor"] = build_ovipositor()
 	data["labour"] = build_labour()
@@ -679,7 +683,7 @@
 			to_chat(owner, span_warning(ovipositor_component.last_lay_reason))
 		return FALSE
 	var/word = ovipositor_component.get_egg_kind_is_seed() ? "seed" : "egg"
-	owner.visible_message(span_love("[owner] squats and lays a [word] with a shiver."), span_love("I squat and a [word] slides out of me onto the ground."))
+	owner.visible_message(span_ovi("[owner] squats and lays a [word] with a shiver."), span_ovi("I squat and a [word] slides out of me onto the ground."))
 	playsound(owner, 'sound/effects/wounds/splatter.ogg', 30, TRUE)
 	SEND_SIGNAL(owner, COMSIG_SEX_GENERIC_ACTION, owner, 2.5, 0, 3, owner)
 	return TRUE
@@ -792,6 +796,9 @@
 /datum/preference/toggle/hole_view_pictures
 	savefile_key = "hole_view_pictures"
 	savefile_identifier = PREF_PLAYER
+	toggles_menu_category = "Content"
+	toggles_menu_name = "Organ pictures"
+	toggles_menu_desc = "Show organ pictures in the holes window."
 	category = "gameplay"
 	can_randomize = FALSE
 	should_update_preview = FALSE
